@@ -10,7 +10,6 @@ import { MainTabBar } from "@src/navigation/MainTabBar";
 import HomeScreen from "@src/screens/app/HomeScreen";
 import LoginScreen from "@src/screens/auth/LoginScreen";
 import PlaceholderScreen from "@src/screens/app/PlaceholderScreen";
-import SecurityScreen from "@src/screens/app/SecurityScreen";
 import TransactionDetailScreen from "@src/screens/app/TransactionDetailScreen";
 import TransactionsScreen from "@src/screens/app/TransactionsScreen";
 import { useAuthStore } from "@src/store/auth.store";
@@ -61,7 +60,7 @@ function MainTabs() {
         component={PlaceholderScreen}
         initialParams={{ title: "Cards" }}
       />
-      <Tab.Screen name='Profile' component={SecurityScreen} />
+      <Tab.Screen name='Profile' component={PlaceholderScreen} />
     </Tab.Navigator>
   );
 }

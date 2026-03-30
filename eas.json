@@ -1,0 +1,51 @@
+{
+  "cli": {
+    "version": ">= 18.3.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": {
+        "gradleCommand": ":app:assembleDebug"
+      },
+      "ios": {
+        "buildConfiguration": "Debug"
+      },
+      "cache": {
+        "key": "v1-hermes-fix-20250711"
+      }
+    },
+    "preview": {
+      "developmentClient": false,
+      "releaseChannel": "preview",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": true
+      },
+      "cache": {
+        "key": "v1-hermes-fix-20250711"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "releaseChannel": "default",
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      },
+      "cache": {
+        "key": "v1-hermes-fix-20250711"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
