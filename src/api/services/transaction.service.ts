@@ -1,5 +1,9 @@
 import api from "@src/api/client";
-import { Transaction } from "../types";
+import type {
+  PaginatedTransactions,
+  Transaction,
+  TransactionDetail,
+} from "../types";
 
 export const TransactionService = {
   fetchTransactions: async (params: {
@@ -7,14 +11,27 @@ export const TransactionService = {
     search?: string;
     status?: string;
   }) => {
-    const res = await api.get<Transaction[]>("/transactions", {
+    const res = await api.get<PaginatedTransactions>("/transactions", {
       params,
     });
     return res.data;
   },
 
-  updateTransaction: async (id: string, data: Partial<Transaction>) => {
-    const res = await api.patch(`/transactions/${id}`, data);
+  getTransaction: async (id: string) => {
+    const res = await api.get<TransactionDetail>(`/transactions/${id}`);
+    return res.data;
+  },
+
+  updateTransaction: async (
+    id: string,
+    data: Partial<
+      Pick<Transaction, "status"> & {
+        flagged?: boolean;
+        internalNote?: string;
+      }
+    >,
+  ) => {
+    const res = await api.patch<TransactionDetail>(`/transactions/${id}`, data);
     return res.data;
   },
 };

@@ -1,6 +1,6 @@
-// auth/store.ts
 import { AuthService } from "@src/api/services";
-import { User } from "@src/api/types";
+import type { User } from "@src/api/types";
+import { useTransactionStore } from "@src/store";
 import { create } from "zustand";
 
 interface AuthState {
@@ -22,6 +22,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   logout: async () => {
     await AuthService.logout();
+    useTransactionStore.getState().reset();
     set({ user: null, isAuthenticated: false });
   },
 }));
